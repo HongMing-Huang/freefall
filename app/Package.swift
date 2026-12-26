@@ -38,6 +38,7 @@ let testLink: [LinkerSetting] = hasCLTTesting ? [.unsafeFlags(["-F", cltFramewor
 
 let package = Package(
     name: "Freefall",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "FreefallCore", targets: ["FreefallCore"]),
@@ -69,6 +70,7 @@ let package = Package(
         .executableTarget(
             name: "FreefallApp",
             dependencies: ["FreefallCore", "FreefallClient"],
+            resources: [.process("Resources")],
             swiftSettings: v5,
             linkerSettings: [.linkedFramework("Carbon"), .linkedFramework("Security")]
         ),

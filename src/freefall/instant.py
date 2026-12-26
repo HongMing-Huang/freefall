@@ -239,6 +239,9 @@ def match(
     if not s:
         return None
     low = s.lower()
+    if low in {"向下滚动", "向上滚动"}:
+        direction = 1 if low == "向下滚动" else -1
+        return Intent("scroll", dy=direction * DEFAULT_NOTCHES * NOTCH_PX)
     # Split the verb on any whitespace run, not just a literal space: pasted
     # or dictated text may carry a tab or nonbreaking space after the verb
     # ("press\tcmd+t"), which must not send the command to the model (#422).

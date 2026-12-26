@@ -6,7 +6,7 @@ typealias P = Theme.Palette
 typealias T = Theme.Typography
 
 func L(_ key: String) -> String {
-    NSLocalizedString(key, bundle: .module, comment: "")
+    NSLocalizedString(key, bundle: .main, comment: "")
 }
 
 /// The Drop as a brand mark.

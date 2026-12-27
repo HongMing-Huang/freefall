@@ -5,6 +5,10 @@ import SwiftUI
 typealias P = Theme.Palette
 typealias T = Theme.Typography
 
+func L(_ key: String) -> String {
+    NSLocalizedString(key, bundle: .main, comment: "")
+}
+
 /// The Drop as a brand mark.
 struct DropMark: View {
     var size: CGFloat = 16
@@ -39,7 +43,7 @@ struct ModeSegments: View {
             ForEach(InputMode.allCases, id: \.self) { m in
                 let disabled = m == .drive && !driveAllowed
                 Button { if !disabled { mode = m } } label: {
-                    Text(m.title)
+                    Text(L(m.title))
                         .font(.system(size: 12, weight: mode == m ? .semibold : .regular))
                         .foregroundStyle(disabled ? P.ink3 : P.ink)
                         .frame(maxWidth: .infinity)
@@ -53,8 +57,8 @@ struct ModeSegments: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(disabled ? "Turn on Allow Drive mode in Settings first" : m.note)
-                .accessibilityLabel(m.title)
+                .help(disabled ? L("Turn on Allow Drive mode in Settings first") : L(m.note))
+                .accessibilityLabel(L(m.title))
                 .accessibilityAddTraits(mode == m ? .isSelected : [])
             }
         }
